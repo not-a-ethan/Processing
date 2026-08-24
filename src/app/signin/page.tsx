@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from 'next/navigation'
+
 import React, { FormEvent } from "react";
 
 import { Button, TextField, Form, Label, Input } from "@heroui/react"
@@ -7,6 +9,19 @@ import { Button, TextField, Form, Label, Input } from "@heroui/react"
 import { authClient } from "@/src/lib/auth-client";
 
 export default function Page() {
+    const router = useRouter();
+
+    const { 
+        data: session, 
+        isPending, //loading state
+        error, //error object
+        refetch //refetch the session
+    } = authClient.useSession();
+    
+    if (session && !isPending) {
+        router.replace("/dashboard");
+    };
+
     async function handleSignIn(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
@@ -70,7 +85,7 @@ export default function Page() {
                     <Input placeholder="********" />
                 </TextField>
 
-                <Button type="submit">Sign Up!</Button>
+                <Button type="submit">Sign In!</Button>
             </Form>
         </>
     );
